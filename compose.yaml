@@ -1,0 +1,20 @@
+
+services:
+  sitio-web:
+    build: .
+    container_name: ATC
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: ATC-NGROK
+    command: http sitio-web:80
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
+    ports:
+      - "4040:4040"
+    depends_on:
+      - sitio-web
+    restart: unless-stopped
