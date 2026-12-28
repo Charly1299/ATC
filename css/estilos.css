@@ -580,6 +580,11 @@ p {
   clip: rect(0 0 0 0);
 }
 
+.whatsapp-float i {
+  font-size: 2rem;
+  transform: rotate(26deg);
+}
+
 /* Footer */
 footer {
   padding: 66px 0 25px;

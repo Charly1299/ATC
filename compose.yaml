@@ -5,6 +5,8 @@ services:
     container_name: ATC
     ports:
       - "8080:80"
+    volumes:
+      - ./:/usr/share/nginx/html/:ro
     restart: unless-stopped
 
   ngrok:
